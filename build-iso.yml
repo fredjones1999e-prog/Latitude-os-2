@@ -1,0 +1,89 @@
+name: Build LATITUDE OS 2 ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'apps/**'
+      - 'auto/**'
+      - 'config/**'
+      - 'scripts/**'
+      - 'wallpapers/**'
+      - '*.sh'
+      - 'Makefile'
+      - 'VERSION'
+      - '.github/workflows/build-iso.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: latitude-os-2-iso-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-iso:
+    name: Build Debian Live ISO
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Validate project
+        run: |
+          chmod +x build.sh prepare-build.sh install-apps.sh scripts/validate.sh
+          ./scripts/validate.sh
+
+      - name: Build LATITUDE OS 2
+        shell: bash
+        run: |
+          docker run --privileged --rm --platform linux/amd64 \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace \
+            debian:trixie \
+            bash -euxo pipefail -c '
+              apt-get update
+              DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+                live-build \
+                debootstrap \
+                xorriso \
+                squashfs-tools \
+                dosfstools \
+                mtools \
+                grub-pc-bin \
+                grub-efi-amd64-bin \
+                isolinux \
+                syslinux-common \
+                syslinux-utils \
+                ca-certificates \
+                debian-archive-keyring \
+                rsync
+              chmod +x build.sh auto/config config/hooks/live/*.hook.chroot
+              ./build.sh
+            '
+
+      - name: Verify ISO
+        shell: bash
+        run: |
+          shopt -s nullglob
+          isos=(./*.iso)
+          if (( ${#isos[@]} == 0 )); then
+            echo "ERROR: ISO was not generated"
+            exit 1
+          fi
+          ls -lh "${isos[@]}"
+
+      - name: Upload LATITUDE OS 2 ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: latitude-os-2-amd64-iso
+          path: |
+            ./*.iso
+            ./*.iso.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
