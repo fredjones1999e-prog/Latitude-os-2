@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Authorized-only local network and host security auditing dashboard."""
-import ipaddress, os, re, shutil, subprocess, threading, datetime
+import os, re, shutil, subprocess, threading, datetime
+from latitude_core import parse_authorized_private_network
 import gi
 
 gi.require_version("Gtk", "3.0")
@@ -50,10 +51,8 @@ class SecurityLab(Gtk.Window):
         if not self.consent.get_active():
             self.set_status("Confirm authorization before running a network scan."); return
         raw=self.target.get_text().strip()
-        try: net=ipaddress.ip_network(raw,strict=False)
-        except ValueError: self.set_status("Enter a valid CIDR network."); return
-        if net.version != 4 or not net.is_private or net.num_addresses > 256:
-            self.set_status("Only private IPv4 networks containing at most 256 addresses are allowed."); return
+        try: net=parse_authorized_private_network(raw, max_addresses=256)
+        except ValueError as exc: self.set_status(str(exc)); return
         if not shutil.which("nmap"):
             self.set_status("Nmap is not installed."); return
         def run():
@@ -65,10 +64,8 @@ class SecurityLab(Gtk.Window):
         if not self.consent.get_active():
             self.set_status("Confirm authorization before running a port audit."); return
         raw=self.target.get_text().strip()
-        try: net=ipaddress.ip_network(raw,strict=False)
-        except ValueError: self.set_status("Enter a valid CIDR network."); return
-        if net.version != 4 or not net.is_private or net.num_addresses > 256:
-            self.set_status("Only private IPv4 networks containing at most 256 addresses are allowed."); return
+        try: net=parse_authorized_private_network(raw, max_addresses=256)
+        except ValueError as exc: self.set_status(str(exc)); return
         if not shutil.which("nmap"):
             self.set_status("Nmap is not installed."); return
         def run():

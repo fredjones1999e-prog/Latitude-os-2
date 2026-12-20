@@ -26,7 +26,7 @@ label.brand { color: #ffffff; font-size: 23px; font-weight: 800; letter-spacing:
 """
 
 CATEGORIES = ["All apps", "Favorites", "Internet", "Communication", "System", "Utilities", "Multimedia", "Office"]
-FAVORITES = {"Latitude Browser", "Goobert VOIP", "Latitude Files", "Latitude Terminal", "Latitude Control Center", "Latitude Security Lab"}
+FAVORITES = {"Latitude Browser", "Goobert VOIP", "Latitude Files", "Latitude Terminal", "Latitude Control Center", "Latitude Security Lab", "Latitude Update Center", "Latitude Backup", "Latitude Notes"}
 
 
 def categorize(name, categories):
@@ -205,6 +205,18 @@ class Launcher(Gtk.Window):
                     found.add("Security Lab")
                 elif "latitude_settings.py" in command:
                     found.add("Latitude Settings")
+                elif "latitude_update_center.py" in command:
+                    found.add("Update Center")
+                elif "latitude_backup.py" in command:
+                    found.add("Latitude Backup")
+                elif "latitude_network_tools.py" in command:
+                    found.add("Network Tools")
+                elif "latitude_power_center.py" in command:
+                    found.add("Power Center")
+                elif "latitude_diagnostics.py" in command:
+                    found.add("Diagnostics")
+                elif "latitude_notes.py" in command:
+                    found.add("Latitude Notes")
                 elif "wireshark" in pname:
                     found.add("Wireshark")
                 elif "parole" in pname:
