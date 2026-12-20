@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Latitude Files
+Comment=Browse folders and external drives
+Exec=latitude-files
+Icon=latitude-files
+Terminal=false
+Categories=System;FileManager;
+StartupNotify=true

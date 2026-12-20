@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Latitude OS 2 Installer (internal)
+Exec=pkexec calamares
+Icon=latitude-installer
+Terminal=false
+NoDisplay=true

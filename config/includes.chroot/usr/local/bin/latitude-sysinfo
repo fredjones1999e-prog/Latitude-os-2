@@ -1,0 +1,11 @@
+#!/bin/sh
+printf '\033[1;35mLATITUDE OS 2\033[0m  •  REIMAGINE YOUR MACHINE.\n'
+printf '\033[1;36mSystem\033[0m  '; uname -srmo
+if command -v lscpu >/dev/null 2>&1; then
+  printf '\033[1;36mCPU\033[0m     '; lscpu | awk -F: '/Model name/ {gsub(/^ +/,"",$2); print $2; exit}'
+fi
+if command -v free >/dev/null 2>&1; then
+  printf '\033[1;36mMemory\033[0m  '; free -h | awk '/^Mem:/ {print $3 " used / " $2 " total"}'
+fi
+printf '\033[1;36mDisk\033[0m    '; df -h / | awk 'NR==2 {print $3 " used / " $2 " total (" $5 ")"}'
+printf '\033[1;36mUptime\033[0m  '; uptime -p 2>/dev/null || uptime

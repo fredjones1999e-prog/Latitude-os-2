@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Goobert VOIP
+Comment=Open the real Goobert VOIP web application
+Exec=goobert-voip
+Icon=goobert-voip
+Terminal=false
+Categories=Network;Chat;
+StartupNotify=true

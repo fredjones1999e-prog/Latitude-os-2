@@ -1,0 +1,37 @@
+#!/bin/sh
+set -e
+# The noauto flag prevents live-build from recursively executing this script.
+lb config noauto \
+  --mode debian \
+  --distribution trixie \
+  --architectures amd64 \
+  --binary-images iso-hybrid \
+  --bootloaders "syslinux grub-efi" \
+  --uefi-secure-boot auto \
+  --image-name latitude-os-2 \
+  --checksums sha256 \
+  --archive-areas "main contrib non-free non-free-firmware" \
+  --apt-recommends false \
+  --apt-indices true \
+  --apt-secure true \
+  --initsystem systemd \
+  --initramfs live-boot \
+  --firmware-binary true \
+  --firmware-chroot true \
+  --security true \
+  --updates true \
+  --source false \
+  --debian-installer none \
+  --memtest none \
+  --bootappend-live "boot=live components quiet splash username=latitude hostname=latitude-os locales=en_US.UTF-8 keyboard-layouts=us" \
+  --iso-application "LATITUDE OS 2" \
+  --iso-publisher "Latitude OS Project" \
+  --iso-volume "LATITUDE_OS_2" \
+  --linux-flavours amd64 \
+  --mirror-bootstrap http://deb.debian.org/debian/ \
+  --mirror-chroot http://deb.debian.org/debian/ \
+  --mirror-chroot-security http://security.debian.org/debian-security/ \
+  --mirror-binary http://deb.debian.org/debian/ \
+  --mirror-binary-security http://security.debian.org/debian-security/ \
+  --apt-options "-oAcquire::Retries=3 -oAcquire::http::Timeout=30" \
+  "${@}"

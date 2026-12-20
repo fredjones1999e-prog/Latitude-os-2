@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Latitude Files
+Comment=Browse the file system
+Exec=thunar %U
+Icon=latitude-files
+Terminal=false
+Type=Application
+Categories=System;FileManager;
+StartupNotify=true

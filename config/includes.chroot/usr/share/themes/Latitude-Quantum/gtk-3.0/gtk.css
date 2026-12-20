@@ -1,0 +1,5 @@
+/* Latitude Quantum overrides are appended to Debian's complete Adwaita GTK3 dark theme during image build. */
+@define-color theme_selected_bg_color #a855f7;
+@define-color theme_selected_fg_color #ffffff;
+button:hover { border-color: #a855f7; }
+progressbar progress, scale highlight { background-color: #a855f7; }

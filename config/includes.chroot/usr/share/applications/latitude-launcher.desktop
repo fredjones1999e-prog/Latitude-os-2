@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Latitude Launcher
+GenericName=Application Launcher
+Comment=Find and open Latitude OS applications
+Exec=latitude-launcher
+Icon=latitude-launcher
+Terminal=false
+Categories=System;Utility;
+StartupNotify=true

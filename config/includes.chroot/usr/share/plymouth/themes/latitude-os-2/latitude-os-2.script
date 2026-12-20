@@ -1,0 +1,9 @@
+wall = Image("/usr/share/plymouth/themes/latitude-os-2/background.png");
+sprite = Sprite(wall);
+sprite.SetZ(-100);
+sprite.SetPosition(Window.GetX() + (Window.GetWidth() - wall.GetWidth()) / 2,
+                   Window.GetY() + (Window.GetHeight() - wall.GetHeight()) / 2, -100);
+logo_image = Image.Text("LATITUDE OS 2", 0.88, 0.90, 1.0);
+logo = Sprite(logo_image);
+logo.SetPosition(Window.GetX() + (Window.GetWidth() - logo_image.GetWidth()) / 2,
+                 Window.GetY() + Window.GetHeight() * 0.76, 10);

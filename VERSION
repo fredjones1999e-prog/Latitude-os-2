@@ -1,0 +1,4 @@
+LATITUDE OS 2
+Project version: 2.0.0-dev
+Base: Debian 13 (Trixie)
+Architecture target: amd64

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Latitude Visual Effects
+Exec=/usr/local/bin/latitude-start-effects
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

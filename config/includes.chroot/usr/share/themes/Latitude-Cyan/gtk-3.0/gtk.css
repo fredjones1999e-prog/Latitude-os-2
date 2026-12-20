@@ -1,0 +1,5 @@
+/* Latitude Cyan is derived from Debian's complete Adwaita GTK3 dark theme during image build. */
+@define-color theme_selected_bg_color #06b6d4;
+@define-color theme_selected_fg_color #ffffff;
+button:hover { border-color: #06b6d4; }
+progressbar progress, scale highlight { background-color: #06b6d4; }

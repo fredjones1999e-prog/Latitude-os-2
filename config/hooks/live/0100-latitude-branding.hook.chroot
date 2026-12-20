@@ -1,0 +1,78 @@
+#!/bin/sh
+set -e
+ROOT=/opt/latitude-os2
+install -d "$ROOT/apps" /usr/local/bin /usr/share/applications /usr/share/icons/hicolor/scalable/apps
+chmod 755 "$ROOT" "$ROOT/apps"
+for f in "$ROOT"/apps/*.py; do [ -f "$f" ] && chmod 755 "$f"; done
+for pair in \
+  'latitude-launcher:latitude_launcher.py' \
+  'latitude-control-center:latitude_control_center.py' \
+  'latitude-security-lab:latitude_security_lab.py' \
+  'latitude-settings:latitude_settings.py' \
+  'latitude-welcome:latitude_welcome.py' \
+  'goobert-voip:latitude_voip.py' \
+  'latitude-browser:latitude_browser.py' \
+  'latitude-files:latitude_files.py' \
+  'latitude-terminal:latitude_terminal.py'; do
+  name=${pair%%:*}; file=${pair#*:}
+  cat > "/usr/local/bin/$name" <<SCRIPT
+#!/bin/sh
+exec /usr/bin/python3 "$ROOT/apps/$file" "\$@"
+SCRIPT
+  chmod 755 "/usr/local/bin/$name"
+done
+
+# Brand the OS identity while retaining an explicit Debian compatibility lineage.
+cat > /usr/lib/os-release <<'OSREL'
+NAME="Latitude OS 2"
+PRETTY_NAME="Latitude OS 2"
+ID=latitude
+ID_LIKE=debian
+VERSION="2 (Trixie base)"
+VERSION_ID="2"
+VERSION_CODENAME=latitude
+DEBIAN_CODENAME=trixie
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://www.debian.org/Bugs/"
+OSREL
+ln -sf ../usr/lib/os-release /etc/os-release
+printf 'LATITUDE OS 2 \\n \\l\n' > /etc/issue
+printf 'LATITUDE OS 2\\n\\l\n' > /etc/issue.net
+printf 'DISTRIB_ID=LatitudeOS\nDISTRIB_RELEASE=2\nDISTRIB_CODENAME=latitude\nDISTRIB_DESCRIPTION="Latitude OS 2"\n' > /etc/lsb-release
+printf 'latitude-os\n' > /etc/hostname
+
+# Install branded app launchers, theme, icons, and tuned desktop defaults.
+update-desktop-database -q || true
+if getent group sudo >/dev/null; then usermod -aG sudo latitude 2>/dev/null || true; fi
+
+# Keep unnecessary services out of the default startup path.
+systemctl enable NetworkManager.service 2>/dev/null || true
+systemctl enable lightdm.service 2>/dev/null || true
+systemctl enable fail2ban.service 2>/dev/null || true
+
+# Make sure the live session is still discoverable as a custom XFCE session.
+install -d /usr/share/xsessions
+if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+  plymouth-set-default-theme -R latitude-os-2 || true
+fi
+# Build complete GTK3 themes from Debian's Adwaita dark stylesheet, then append Latitude accents.
+if [ -d /usr/share/themes/Adwaita/gtk-3.0 ]; then
+  for theme_pair in "Latitude-Quantum:#a855f7" "Latitude-Cyan:#06b6d4"; do
+    theme=${theme_pair%%:*}
+    accent=${theme_pair#*:}
+    install -d "/usr/share/themes/$theme/gtk-3.0"
+    cp -a /usr/share/themes/Adwaita/. "/usr/share/themes/$theme/"
+    if [ -f "/usr/share/themes/$theme/gtk-3.0/gtk-dark.css" ]; then
+      cp "/usr/share/themes/$theme/gtk-3.0/gtk-dark.css" "/usr/share/themes/$theme/gtk-3.0/gtk.css"
+    fi
+    cat >> "/usr/share/themes/$theme/gtk-3.0/gtk.css" <<THEMECSS
+
+/* $theme accent layer */
+@define-color theme_selected_bg_color $accent;
+@define-color theme_selected_fg_color #ffffff;
+button:hover { border-color: $accent; }
+progressbar progress, scale highlight { background-color: $accent; }
+THEMECSS
+  done
+fi

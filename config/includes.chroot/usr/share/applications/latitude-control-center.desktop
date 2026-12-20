@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Latitude Control Center
+Comment=Live CPU, RAM, disk, network, and battery dashboard
+Exec=latitude-control-center
+Icon=latitude-control-center
+Terminal=false
+Categories=System;Monitor;
+StartupNotify=true

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Latitude Settings
+Comment=Personalize Latitude OS 2
+Exec=latitude-settings
+Icon=latitude-settings
+Terminal=false
+Categories=Settings;DesktopSettings;
+StartupNotify=true

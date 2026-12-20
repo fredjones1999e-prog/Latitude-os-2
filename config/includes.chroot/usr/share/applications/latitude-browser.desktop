@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Latitude Browser
+Comment=Browse the web with the system browser
+Exec=latitude-browser
+Icon=latitude-browser
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true

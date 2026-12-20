@@ -1,0 +1,25 @@
+---
+componentName: latitude-os-2
+strings:
+  productName: Latitude OS 2
+  shortProductName: Latitude OS 2
+  version: "2"
+  shortVersion: "2"
+  versionedName: Latitude OS 2
+  shortVersionedName: Latitude OS 2
+  bootloaderEntryName: Latitude OS 2
+  productUrl: "https://www.debian.org/"
+  supportUrl: "https://www.debian.org/support"
+  knownIssuesUrl: "https://www.debian.org/releases/trixie/"
+  releaseNotesUrl: "https://www.debian.org/releases/trixie/releasenotes"
+  welcomePage: "Welcome to Latitude OS 2. Reimagine your machine."
+images:
+  productLogo: "latitude-logo.png"
+  productIcon: "latitude-icon.png"
+  productWelcome: "latitude-welcome.png"
+style:
+  sidebarBackground: "#0b0d15"
+  sidebarText: "#e9edff"
+  sidebarTextSelect: "#c4a2ff"
+  sidebarTextHover: "#a855f7"
+  sidebarTextHighlight: "#a855f7"

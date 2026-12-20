@@ -1,0 +1,7 @@
+[Plymouth Theme]
+Name=Latitude OS 2
+Description=Latitude OS 2 purple and cyan boot identity
+ModuleName=script
+[script]
+ImageDir=/usr/share/plymouth/themes/latitude-os-2
+ScriptFile=/usr/share/plymouth/themes/latitude-os-2/latitude-os-2.script

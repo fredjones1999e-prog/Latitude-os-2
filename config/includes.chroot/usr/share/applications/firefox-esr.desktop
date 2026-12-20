@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=Latitude Browser
+GenericName=Web Browser
+Comment=Browse the World Wide Web
+Exec=firefox-esr %u
+Terminal=false
+Icon=latitude-browser
+Type=Application
+Categories=Network;WebBrowser;
+StartupNotify=true
+MimeType=text/html;application/xhtml+xml;application/xml;x-scheme-handler/http;x-scheme-handler/https;
+NoDisplay=true

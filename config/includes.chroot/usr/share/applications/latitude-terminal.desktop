@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Latitude Terminal
+Comment=Open a terminal session
+Exec=latitude-terminal
+Icon=latitude-terminal
+Terminal=false
+Categories=System;TerminalEmulator;
+StartupNotify=true

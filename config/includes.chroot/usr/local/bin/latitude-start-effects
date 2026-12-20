@@ -1,0 +1,4 @@
+#!/bin/sh
+MARKER="$HOME/.config/latitude-os2/low-performance"
+[ -e "$MARKER" ] && exit 0
+exec picom --config "$HOME/.config/picom/picom.conf"

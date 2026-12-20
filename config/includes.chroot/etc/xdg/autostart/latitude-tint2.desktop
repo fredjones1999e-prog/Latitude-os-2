@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Latitude Taskbar
+Exec=latitude-panel
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

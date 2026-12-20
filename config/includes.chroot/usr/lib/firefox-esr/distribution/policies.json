@@ -1,0 +1,15 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisablePocket": true,
+    "DontCheckDefaultBrowser": true,
+    "DisplayBookmarksToolbar": "never",
+    "SearchEngines": { "Default": "DuckDuckGo", "PreventInstalls": true },
+    "Homepage": { "URL": "https://duckduckgo.com/", "Locked": false, "StartPage": "homepage" },
+    "Preferences": {
+      "media.navigator.permission.disabled": { "Value": false, "Status": "locked" },
+      "privacy.donottrackheader.enabled": { "Value": true, "Status": "locked" },
+      "browser.shell.checkDefaultBrowser": { "Value": false, "Status": "locked" }
+    }
+  }
+}

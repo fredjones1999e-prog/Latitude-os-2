@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Latitude Security Lab
+Comment=Authorized network discovery and defensive security audits
+Exec=latitude-security-lab
+Icon=latitude-security-lab
+Terminal=false
+Categories=System;Security;
+StartupNotify=true

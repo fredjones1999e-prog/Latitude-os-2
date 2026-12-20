@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to Latitude OS 2
+Exec=latitude-welcome
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true
